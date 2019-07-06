@@ -39,4 +39,34 @@ wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenki
 rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key
 yum -y install jenkins
 
-Start Jenkins
+## **Start Jenkins**
+# Start jenkins service
+systemctl start jenkins
+
+# Setup Jenkins to start at boot,
+systemctl enable jenkins
+
+**Accessing Jenkins**
+By default jenkins runs at port 8080, You can access jenkins at
+
+http://YOUR-SERVER-PUBLIC-IP:8080
+
+**Configure Jenkins**
+* * The default Username is admin
+* * Grab the default password
+* * Password Location:/var/lib/jenkins/secrets/initialAdminPassword
+* * Skip Plugin Installation; We can do it later
+* * Change admin password
+* * Admin > Configure > Password
+* * Configure java path
+* * Manage Jenkins > Global Tool Configuration > JDK
+* * Create another admin user id
+
+**Test Jenkins Jobs**
+1. Create “new item”
+1. Enter an item name – My-First-Project
+1. Chose Freestyle project
+1. Under Build section Execute shell : echo "Welcome to Jenkins Demo"
+1. Save your job
+1. Build job
+1. Check "console output"
